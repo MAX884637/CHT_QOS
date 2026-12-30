@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第二客網中心 — 116年 Bonding電路 QoS降速改善 × 聯單回填與施工狀況管理系統</title>
+  <title>第二客網中心 — 116年 Bonding電路 QoS降速改善與聯單管理系統</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js -->
@@ -72,9 +72,6 @@
       background: #94A3B8;
       border-radius: 3px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748B;
-    }
     @keyframes slideIn {
       from { transform: translateX(100%); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
@@ -90,21 +87,18 @@
       scrollbar-width: none;
     }
 
-    /* PDF 列印專用樣式 */
-    #printHeader {
-      display: none;
+    /* PDF 列印專用橫式排版樣式 */
+    @page {
+      size: A4 landscape;
+      margin: 12mm;
     }
     @media print {
-      @page {
-        size: A4 landscape;
-        margin: 12mm;
-      }
       body {
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 11px !important;
       }
-      header, footer, .no-print, #toastContainer, #statusModal {
+      header, footer, #toastContainer, #statusModal, .no-print {
         display: none !important;
       }
       main {
@@ -112,36 +106,26 @@
         padding: 0 !important;
         margin: 0 !important;
       }
+      #tab-dashboard, #tab-submit, #tab-export {
+        display: none !important;
+      }
       #tab-details {
         display: block !important;
-      }
-      #tab-dashboard, #tab-submit, #tab-reject {
-        display: none !important;
       }
       #printHeader {
         display: block !important;
         margin-bottom: 12px;
-        padding-bottom: 8px;
         border-bottom: 2px solid #1B365D;
-      }
-      .print-hide-col {
-        display: none !important;
+        padding-bottom: 8px;
       }
       table {
         width: 100% !important;
         border-collapse: collapse !important;
-      }
-      thead {
-        display: table-header-group;
-      }
-      tr {
-        page-break-inside: avoid;
+        font-size: 10px !important;
       }
       th, td {
-        border: 1px solid #CBD5E1 !important;
-        padding: 5px 7px !important;
-        font-size: 10.5px !important;
-        color: #0F172A !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 6px !important;
       }
       th {
         background-color: #1B365D !important;
@@ -149,41 +133,41 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+      tr {
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部固定導覽列 -->
-  <header class="bg-navy text-white sticky top-0 z-40 shadow-lg no-print">
+  <!-- 頂部固定導覽列（已移除副標題文字） -->
+  <header class="bg-navy text-white sticky top-0 z-40 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- 上層：品牌標題、雲端資源快捷與追蹤月份 -->
+      <!-- 上層：品牌標題、唯讀雲端主報表與空白範本 -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3 border-b border-white/10">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-sky-300 border border-white/20 shrink-0 shadow-inner">
             <i class="fa-solid fa-network-wired text-xl"></i>
           </div>
-          <div>
-            <h1 class="text-sm sm:text-base lg:text-lg font-bold tracking-wide leading-tight">
-              第二客網中心 — 116年 Bonding電路 QoS降速改善 × 聯單回填與施工狀況管理系統
-            </h1>
-          </div>
+          <h1 class="text-sm sm:text-base lg:text-lg font-bold tracking-wide leading-tight">
+            第二客網中心 — 116年 Bonding電路 QoS降速改善與聯單管理系統
+          </h1>
         </div>
 
-        <!-- 雲端資源區 + 月份選單 -->
         <div class="flex flex-wrap items-center gap-2 lg:justify-end">
           <a href="https://drive.google.com/file/d/1ZT_lgOuZnBXejtjdSB-2F8y7otJ-XBb7/view?usp=sharing"
              target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-tealDark hover:bg-teal-800 text-white text-xs font-semibold border border-white/15 transition shadow-sm">
-            <i class="fa-solid fa-file-csv text-emerald-300"></i>
-            下載空白 CSV 範本
+            <i class="fa-brands fa-google-drive text-emerald-300"></i>
+            <span>空白CSV範本</span>
           </a>
-          <a href="https://docs.google.com/spreadsheets/d/1wsbbjxjqKuk0zSLP_x6UrUG5ruKi9y4B/edit?usp=sharing&ouid=107780252453969410329&rtpof=true&sd=true"
+          <a href="https://docs.google.com/spreadsheets/d/1EnyPEkmfyyYzybRzFFOJGEO0ZGjfqY3N/edit?usp=drive_link&ouid=107780252453969410329&rtpof=true&sd=true"
              target="_blank" rel="noopener noreferrer"
-             title="唯讀線上觀看（不可更改及下載）"
+             title="僅供線上觀看，禁止更改與下載"
              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slateBlue hover:bg-sky-700 text-white text-xs font-semibold border border-white/15 transition shadow-sm">
-            <i class="fa-solid fa-lock text-amber-300"></i>
-            雲端整合主報表（唯讀觀看）
+            <i class="fa-solid fa-eye text-sky-300"></i>
+            <span>雲端主報表（唯讀）</span>
           </a>
           <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/20">
             <i class="fa-regular fa-calendar-days text-sky-300 text-sm"></i>
@@ -195,7 +179,7 @@
         </div>
       </div>
 
-      <!-- 下層：四個主要功能分頁 -->
+      <!-- 下層：四大功能分頁 -->
       <nav class="flex overflow-x-auto gap-1.5 py-2 no-scrollbar" role="tablist">
         <button data-tab="dashboard" class="tab-btn tab-active px-4 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
           <i class="fa-solid fa-chart-pie"></i> 總覽與施工看板
@@ -207,7 +191,7 @@
         <button data-tab="details" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
           <i class="fa-solid fa-list-check"></i> 降速電路與連動明細
         </button>
-        <button data-tab="reject" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
+        <button data-tab="export" class="tab-btn tab-inactive px-4 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 transition">
           <i class="fa-solid fa-chart-bar"></i> 116年退件原因分析
         </button>
       </nav>
@@ -219,39 +203,41 @@
 
     <!-- ==================== 分頁 1：總覽與施工看板 ==================== -->
     <section id="tab-dashboard" class="tab-content space-y-6">
-      <!-- 狀態與唯讀提醒橫幅 -->
+      <!-- 狀態提示橫幅（含唯讀說明） -->
       <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-start sm:items-center gap-3">
-          <span class="w-2.5 h-2.5 rounded-full bg-slateBlue mt-1.5 sm:mt-0 shrink-0"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1.5 sm:mt-0 shrink-0"></span>
           <div class="text-sm text-slate-700">
-            目前檢視：<strong id="dashboardMonthLabel" class="text-navy font-bold">116-01</strong>。
-            <span class="text-slate-600">經比對，115 年 12 月列管基準母數 422 路目前<strong>皆尚未啟動改接（已啟動 0 路）</strong>，待各單位回填聯單或更新 FORCE 狀態後自動統計。</span>
+            目前檢視：<strong id="dashboardMonthLabel" class="text-navy font-bold">116-01</strong> 滾動改善進度。
+            <span class="inline-block ml-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+              <i class="fa-solid fa-lock mr-1"></i>雲端整合主報表（已含 QoS累計總清冊）僅供線上觀看，禁止更改與下載
+            </span>
           </div>
         </div>
         <div class="flex flex-wrap gap-2 shrink-0">
           <button onclick="downloadBlankCSV()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-tealDark hover:bg-teal-900 text-white text-xs font-bold rounded-lg shadow-sm transition">
-            <i class="fa-solid fa-file-arrow-down"></i> 下載空白 CSV
+            <i class="fa-solid fa-file-arrow-down"></i> 下載空白CSV
           </button>
           <button onclick="switchTab('submit')" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-navy hover:bg-slateBlue text-white text-xs font-bold rounded-lg shadow-sm transition">
-            <i class="fa-solid fa-plus"></i> 立即回填／上傳 CSV
+            <i class="fa-solid fa-plus"></i> 立即回填／上傳CSV
           </button>
         </div>
       </div>
 
-      <!-- 頂部 6 張 KPI 摘要卡片 -->
+      <!-- 頂部 6 張 KPI 摘要卡片（初始 0 啟動） -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 border-t-4 border-t-navy card-hover">
           <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
-            115.12.31 基準母數
+            基準母數
             <i class="fa-solid fa-database text-navy/40"></i>
           </div>
           <div id="kpiTotal" class="text-3xl font-black text-navy mt-2">422</div>
-          <div class="text-xs text-slate-400 mt-1">目前待處理：<span id="kpiUnstartedText">422</span></div>
+          <div class="text-xs text-slate-400 mt-1">115-12-31 基準</div>
         </div>
 
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 border-t-4 border-t-slateBlue card-hover">
           <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
-            已啟動聯單
+            已啟動
             <i class="fa-solid fa-paper-plane text-slateBlue/40"></i>
           </div>
           <div id="kpiStarted" class="text-3xl font-black text-slateBlue mt-2">0</div>
@@ -260,7 +246,7 @@
 
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 border-t-4 border-t-emerald-600 card-hover">
           <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
-            FORCE 竣工
+            FORCE竣工
             <i class="fa-solid fa-circle-check text-emerald-500/50"></i>
           </div>
           <div id="kpiDone" class="text-3xl font-black text-emerald-700 mt-2">0</div>
@@ -269,7 +255,7 @@
 
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 border-t-4 border-t-amber-500 card-hover">
           <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
-            FORCE 未竣工
+            未竣工
             <i class="fa-solid fa-person-digging text-amber-500/50"></i>
           </div>
           <div id="kpiInProgress" class="text-3xl font-black text-amber-600 mt-2">0</div>
@@ -278,7 +264,7 @@
 
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 border-t-4 border-t-rose-600 card-hover">
           <div class="text-xs font-semibold text-slate-500 flex items-center justify-between">
-            FORCE 退件
+            退件
             <i class="fa-solid fa-triangle-exclamation text-rose-500/50"></i>
           </div>
           <div id="kpiRejected" class="text-3xl font-black text-rose-600 mt-2">0</div>
@@ -295,45 +281,25 @@
         </div>
       </div>
 
-      <!-- 雲端整合主報表唯讀說明卡 -->
-      <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-lg bg-slateBlue text-white flex items-center justify-center shrink-0 mt-0.5">
-            <i class="fa-solid fa-shield-halved"></i>
-          </div>
-          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <strong class="text-navy">雲端整合主報表：唯讀線上觀看（不可更改及下載）</strong><br>
-            <span class="text-xs text-slate-600">
-              管理員權限提醒：請於 Google 試算表「共用」設定中，將一般連結權限設為「<strong>檢視者</strong>」，並點擊右上角齒輪取消勾選「<strong>檢視者和加註者可以下載、列印及複製</strong>」。
-            </span>
-          </div>
-        </div>
-        <a href="https://docs.google.com/spreadsheets/d/1wsbbjxjqKuk0zSLP_x6UrUG5ruKi9y4B/edit?usp=sharing&ouid=107780252453969410329&rtpof=true&sd=true"
-           target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slateBlue hover:bg-navy text-white text-xs font-bold shadow-sm transition shrink-0">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> 線上開啟主報表（唯讀）
-        </a>
-      </div>
-
-      <!-- 五大局組別施工狀況卡片面板 -->
+      <!-- 五大局組別進度卡片（含 NA） -->
       <div>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <h2 class="text-base font-bold text-navy flex items-center gap-2">
             <i class="fa-solid fa-building-user text-tealDark"></i> 五大局組別施工狀況面板
           </h2>
-          <span class="text-xs text-slate-500">點擊任一局組別卡片可快速切換至明細頁並篩選該局資料</span>
+          <span class="text-xs text-slate-500">點擊任一局組別卡片可快速篩選該局明細</span>
         </div>
         <div id="groupCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- JS 動態渲染五大局卡片 -->
+          <!-- JS 動態渲染 -->
         </div>
       </div>
 
-      <!-- 兩張 Chart.js 互動圖表 -->
+      <!-- Chart.js 兩張視覺化圖表 -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 bg-white rounded-xl p-5 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-bold text-navy flex items-center gap-2">
-              <i class="fa-solid fa-chart-column text-slateBlue"></i> 各局組別進度長條圖（已啟動 / 未啟動 / 已竣工）
+              <i class="fa-solid fa-chart-column text-slateBlue"></i> 各局組別進度比較（已啟動 / 未啟動 / 已竣工）
             </h3>
             <span class="text-xs text-slate-400">單位：路數</span>
           </div>
@@ -344,9 +310,9 @@
         <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-bold text-navy flex items-center gap-2">
-              <i class="fa-solid fa-chart-donut text-tealDark"></i> 施工狀態分佈圖
+              <i class="fa-solid fa-chart-donut text-tealDark"></i> 施工狀態分佈
             </h3>
-            <span class="text-xs text-slate-400">即時佔比 (%)</span>
+            <span class="text-xs text-slate-400">佔比 (%)</span>
           </div>
           <div class="relative h-72 w-full flex items-center justify-center">
             <canvas id="statusDoughnutChart"></canvas>
@@ -357,36 +323,36 @@
 
     <!-- ==================== 分頁 2：各單位聯單回填 ==================== -->
     <section id="tab-submit" class="tab-content hidden space-y-6">
-      <!-- 雲端與範本資源工具列 -->
+      <!-- 雲端整合主報表與範本連結區 -->
       <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h2 class="text-sm font-bold text-navy flex items-center gap-2">
-            <i class="fa-solid fa-cloud text-slateBlue"></i> 空白 CSV 範本與雲端資源
+            <i class="fa-solid fa-cloud text-slateBlue"></i> 雲端整合主報表與空白範本
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            標準欄位順序：<code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-navy">對應月份,局組別,電路號碼,聯單號碼,回填備註</code>
-            （局組別代碼：C2.C3 / N1.N2 / N3 / N7.NA.W1.X1 / W2）
+            標準欄位：<code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-navy">對應月份,局組別,電路號碼,聯單號碼,回填備註</code>
+            <span class="ml-2 text-amber-700 font-semibold">（雲端主報表僅供線上觀看，禁止更改與下載）</span>
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="downloadBlankCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-tealDark hover:bg-teal-900 text-white text-xs font-bold shadow-sm transition">
-            <i class="fa-solid fa-download"></i> 產生空白 CSV 範本（UTF-8 BOM）
+            <i class="fa-solid fa-download"></i> 下載空白 CSV 範本
           </button>
           <a href="https://drive.google.com/file/d/1ZT_lgOuZnBXejtjdSB-2F8y7otJ-XBb7/view?usp=sharing"
              target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-tealDark border border-tealDark text-xs font-bold transition">
-            <i class="fa-brands fa-google-drive"></i> 雲端空白 CSV 範本
+            <i class="fa-brands fa-google-drive"></i> 雲端空白 CSV
           </a>
-          <a href="https://docs.google.com/spreadsheets/d/1wsbbjxjqKuk0zSLP_x6UrUG5ruKi9y4B/edit?usp=sharing&ouid=107780252453969410329&rtpof=true&sd=true"
+          <a href="https://docs.google.com/spreadsheets/d/1EnyPEkmfyyYzybRzFFOJGEO0ZGjfqY3N/edit?usp=drive_link&ouid=107780252453969410329&rtpof=true&sd=true"
              target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slateBlue hover:bg-navy text-white text-xs font-bold shadow-sm transition">
-            <i class="fa-solid fa-lock"></i> 雲端整合主報表（唯讀觀看）
+            <i class="fa-solid fa-eye"></i> 雲端整合主報表（唯讀）
           </a>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 左側：單筆回填表單 + CSV 上傳 + 複製貼上 -->
+        <!-- 左側：單筆回填 + CSV 上傳 + 貼上批次匯入 -->
         <div class="lg:col-span-5 space-y-6">
           <!-- 單筆回填表單 -->
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -394,15 +360,13 @@
               <h3 class="text-sm font-bold flex items-center gap-2">
                 <i class="fa-solid fa-pen-to-square"></i> 單筆啟動聯單回填
               </h3>
-              <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">同月同電路自動覆蓋最新</span>
+              <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">同月重複自動覆蓋最新</span>
             </div>
             <form id="ticketForm" class="p-5 space-y-4">
               <div class="grid grid-cols-2 gap-4">
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">對應月份 <span class="text-rose-500">*</span></label>
-                  <select id="formMonth" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy">
-                    <!-- JS 填入 116-01 ~ 116-12 -->
-                  </select>
+                  <select id="formMonth" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy"></select>
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">局組別 <span class="text-rose-500">*</span></label>
@@ -419,7 +383,7 @@
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">電路號碼 <span class="text-rose-500">*</span></label>
                 <div class="relative">
-                  <input type="text" id="formCircuit" required placeholder="例如：72Y416863（自動轉大寫並去空白）"
+                  <input type="text" id="formCircuit" required placeholder="例如：72Y416863（自動轉大寫去空白）"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase font-mono focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy">
                   <span id="circuitHint" class="hidden absolute right-3 top-2.5 text-xs font-bold"></span>
                 </div>
@@ -434,7 +398,7 @@
 
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">回填備註 <span class="text-slate-400 font-normal">(選填)</span></label>
-                <textarea id="formNote" rows="2" placeholder="如：已啟動改接FTTH、用戶要求暫緩、已轉宏華查修..."
+                <textarea id="formNote" rows="2" placeholder="如：已啟動改接FTTH、用戶要求暫緩..."
                   class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy"></textarea>
               </div>
 
@@ -449,62 +413,57 @@
             </form>
           </div>
 
-          <!-- 大批上傳 CSV 拖曳區 -->
+          <!-- 大批上傳 CSV 同步 -->
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="bg-tealDark text-white px-5 py-3 flex items-center justify-between">
               <h3 class="text-sm font-bold flex items-center gap-2">
                 <i class="fa-solid fa-file-csv"></i> 大批上傳 CSV 同步
               </h3>
-              <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">拖曳或點擊選檔</span>
+              <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">拖曳或點擊上傳</span>
             </div>
-            <div class="p-5">
-              <div id="csvDropZone"
-                   class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center cursor-pointer hover:border-tealDark hover:bg-slate-50 transition">
+            <div class="p-5 space-y-4">
+              <div id="csvDropZone" class="border-2 border-dashed border-slate-300 rounded-xl p-5 text-center cursor-pointer hover:border-tealDark hover:bg-slate-50 transition">
                 <input type="file" id="csvFileInput" accept=".csv" class="hidden">
-                <div class="w-12 h-12 mx-auto rounded-full bg-tealDark/10 text-tealDark flex items-center justify-center mb-3">
-                  <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                <div class="w-11 h-11 mx-auto rounded-full bg-tealDark/10 text-tealDark flex items-center justify-center mb-2">
+                  <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
                 </div>
                 <p class="text-sm font-bold text-navy">點擊選擇或拖曳 CSV 檔案至此</p>
                 <p class="text-xs text-slate-500 mt-1">欄位：對應月份, 局組別, 電路號碼, 聯單號碼, 回填備註</p>
-                <p id="csvUploadSummary" class="text-xs font-bold text-emerald-700 mt-3 hidden"></p>
+                <p id="csvUploadSummary" class="text-xs font-bold text-emerald-700 mt-2 hidden"></p>
+              </div>
+
+              <!-- 貼上批次匯入 -->
+              <div class="pt-3 border-t border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-navy flex items-center gap-1.5">
+                  <i class="fa-solid fa-paste text-slateBlue"></i> 貼上批次匯入（支援 2 欄或 5 欄）
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="batchGroup" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+                    <option value="C2.C3">預設：C2.C3</option>
+                    <option value="N1.N2">預設：N1.N2</option>
+                    <option value="N3">預設：N3</option>
+                    <option value="N7.NA.W1.X1">預設：N7.NA.W1.X1</option>
+                    <option value="W2">預設：W2</option>
+                  </select>
+                  <input type="text" id="batchDefaultNote" placeholder="預設備註（選填）" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5">
+                </div>
+                <textarea id="batchInput" rows="3" placeholder="72Y416863, KS2S36113466&#10;116-01, N7.NA.W1.X1, 72Y512013, KS2S36220199, 已啟動"
+                  class="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-navy/30"></textarea>
+                <button onclick="processBatchImport()" class="w-full bg-slateBlue hover:bg-navy text-white font-bold py-2 rounded-lg text-xs transition flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-bolt"></i> 解析並批次同步資料
+                </button>
               </div>
             </div>
           </div>
-
-          <!-- 複製貼上批次匯入 -->
-          <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-3">
-            <h3 class="text-sm font-bold text-navy flex items-center gap-2">
-              <i class="fa-solid fa-paste text-slateBlue"></i> 複製貼上批次匯入
-            </h3>
-            <p class="text-xs text-slate-500">
-              • 2 欄：<code class="bg-slate-100 px-1 rounded font-mono text-navy">電路號碼, 聯單號碼</code><br>
-              • 5 欄：<code class="bg-slate-100 px-1 rounded font-mono text-navy">月份, 局組別, 電路號碼, 聯單號碼, 備註</code>
-            </p>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="batchGroup" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
-                <option value="C2.C3">預設：C2.C3 (建工/十全)</option>
-                <option value="N1.N2">預設：N1.N2 (民族/楠梓一)</option>
-                <option value="N3">預設：N3 (高雄加工區)</option>
-                <option value="N7.NA.W1.X1">預設：N7.NA.W1.X1</option>
-                <option value="W2">預設：W2 (高雄左營)</option>
-              </select>
-              <input type="text" id="batchDefaultNote" placeholder="預設備註（選填）" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5">
-            </div>
-            <textarea id="batchInput" rows="3" placeholder="72Y416863, KS2S36113466&#10;116-01, N7.NA.W1.X1, 72Y330327, KS2S36220199, 已啟動"
-              class="w-full rounded-lg border border-slate-300 p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-navy/30"></textarea>
-            <button onclick="processBatchImport()" class="w-full bg-slateBlue hover:bg-navy text-white font-bold py-2 rounded-lg text-sm transition flex items-center justify-center gap-2 shadow-sm">
-              <i class="fa-solid fa-bolt"></i> 解析並批次同步資料
-            </button>
-          </div>
         </div>
 
-        <!-- 右側：近期回填紀錄清單 -->
+        <!-- 右側：回填紀錄列表 -->
         <div class="lg:col-span-7 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
           <div class="bg-slateBlue text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="text-sm font-bold flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left"></i> 回填紀錄管理（localStorage 保存）
+              <i class="fa-solid fa-clock-rotate-left"></i> 回填紀錄列表（localStorage 保存）
             </h3>
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-2">
               <select id="recentGroupFilter" class="text-xs bg-white/15 text-white border border-white/25 rounded px-2 py-1 focus:outline-none">
                 <option value="ALL" class="text-slate-800">全部局組別</option>
                 <option value="C2.C3" class="text-slate-800">C2.C3</option>
@@ -513,13 +472,10 @@
                 <option value="N7.NA.W1.X1" class="text-slate-800">N7.NA.W1.X1</option>
                 <option value="W2" class="text-slate-800">W2</option>
               </select>
-              <input type="text" id="recentSearch" placeholder="搜尋電路/聯單..." class="text-xs bg-white text-slate-800 rounded px-2.5 py-1 w-32 sm:w-40 focus:outline-none">
-              <button onclick="exportSubmissionsCSV()" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded transition">
-                <i class="fa-solid fa-download mr-1"></i>匯出CSV
-              </button>
+              <input type="text" id="recentSearch" placeholder="搜尋電路/聯單..." class="text-xs bg-white text-slate-800 rounded px-2.5 py-1 w-32 sm:w-44 focus:outline-none">
             </div>
           </div>
-          <div class="flex-1 overflow-x-auto max-h-[680px]">
+          <div class="flex-1 overflow-x-auto max-h-[640px]">
             <table class="w-full text-left border-collapse text-sm">
               <thead class="bg-slate-50 text-slate-600 text-xs uppercase sticky top-0 border-b border-slate-200 z-10">
                 <tr>
@@ -531,16 +487,19 @@
                   <th class="px-4 py-3 font-bold text-center whitespace-nowrap">操作</th>
                 </tr>
               </thead>
-              <tbody id="recentTableBody" class="divide-y divide-slate-100">
-                <!-- JS 動態渲染 -->
-              </tbody>
+              <tbody id="recentTableBody" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
           <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
             <span id="recentCountSummary">共 0 筆回填紀錄</span>
-            <button onclick="clearAllSubmissionsPrompt()" class="text-rose-600 hover:underline font-medium">
-              <i class="fa-solid fa-trash-can mr-1"></i>清空所有回填紀錄
-            </button>
+            <div class="flex items-center gap-3">
+              <button onclick="exportSubmissionsCSV()" class="text-tealDark hover:underline font-semibold">
+                <i class="fa-solid fa-download mr-1"></i>匯出回填CSV
+              </button>
+              <button onclick="clearAllSubmissionsPrompt()" class="text-rose-600 hover:underline font-medium">
+                <i class="fa-solid fa-trash-can mr-1"></i>清空所有回填
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -548,12 +507,14 @@
 
     <!-- ==================== 分頁 3：降速電路與連動明細 ==================== -->
     <section id="tab-details" class="tab-content hidden space-y-4">
-      <!-- 列印 PDF 專用頁首（僅在列印 / 下載 PDF 時顯示） -->
-      <div id="printHeader">
-        <h2 class="text-lg font-bold text-navy">高雄第二客網中心 — 116年 Bonding電路 QoS降速改善明細報表</h2>
-        <div class="flex justify-between text-xs text-slate-600 mt-1">
-          <span id="printFilterMeta">追蹤月份：116-01｜局組別：全部｜狀態：全部</span>
-          <span id="printTimestamp">產出時間：</span>
+      <!-- PDF 列印專用表頭 -->
+      <div id="printHeader" class="hidden">
+        <div class="flex justify-between items-end">
+          <div>
+            <h2 class="text-lg font-bold text-navy">第二客網中心 — 116年 Bonding電路 QoS降速改善明細報表</h2>
+            <p id="printMeta" class="text-xs text-slate-600 mt-1"></p>
+          </div>
+          <div id="printTimestamp" class="text-xs text-slate-500"></div>
         </div>
       </div>
 
@@ -574,7 +535,7 @@
               <option value="W2">W2 (高雄左營)</option>
             </select>
             <select id="detailStatusFilter" class="text-sm border border-slate-300 rounded-lg px-3 py-1.5 bg-white focus:outline-none">
-              <option value="ALL">全部狀態</option>
+              <option value="ALL">全部施工狀態</option>
               <option value="未啟動">未啟動</option>
               <option value="已啟動(待FORCE同步)">已啟動(待FORCE同步)</option>
               <option value="竣工">竣工</option>
@@ -586,10 +547,10 @@
             <span class="text-xs text-slate-500 mr-1">
               顯示 <strong id="detailVisibleCount" class="text-navy">0</strong> 筆
             </span>
-            <button onclick="exportMasterCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-navy border border-navy text-xs font-bold transition">
-              <i class="fa-solid fa-file-excel text-emerald-600"></i> 匯出 CSV
+            <button onclick="exportMasterCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tealDark hover:bg-navy text-white text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-file-csv"></i> 匯出 CSV
             </button>
-            <button onclick="downloadDetailsPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+            <button onclick="printDetailsPDF()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy hover:bg-slateBlue text-white text-xs font-bold transition shadow-sm">
               <i class="fa-solid fa-file-pdf"></i> 下載 PDF（依目前篩選局別）
             </button>
           </div>
@@ -602,98 +563,71 @@
             <thead class="bg-navy text-white text-xs uppercase">
               <tr>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">電路號碼</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap text-center">累計月數</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">出線局 / 局組</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">責任區人員</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">LDM診斷</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">聯單號碼</th>
-                <th class="px-4 py-3 font-semibold whitespace-nowrap">施工狀態</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap">FORCE 施工狀態</th>
                 <th class="px-4 py-3 font-semibold whitespace-nowrap">改善原則</th>
-                <th class="px-4 py-3 font-semibold whitespace-nowrap text-center print-hide-col">操作</th>
+                <th class="px-4 py-3 font-semibold whitespace-nowrap text-center no-print">操作</th>
               </tr>
             </thead>
-            <tbody id="detailTableBody" class="divide-y divide-slate-200">
-              <!-- JS 動態渲染 -->
-            </tbody>
+            <tbody id="detailTableBody" class="divide-y divide-slate-200"></tbody>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ==================== 分頁 4：116年退件原因分析 ==================== -->
-    <section id="tab-reject" class="tab-content hidden space-y-6">
-      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+    <section id="tab-export" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
           <div>
             <h2 class="text-base font-bold text-navy flex items-center gap-2">
-              <i class="fa-solid fa-chart-bar text-rose-600"></i> 116年 FORCE 改接退件原因分析
+              <i class="fa-solid fa-chart-bar text-rose-600"></i> 116年 FORCE 改接退件原因動態分析
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">僅統計 116 年度實際發生並登錄之退件資料（不含任何 115 年舊資料）</p>
+            <p class="text-xs text-slate-500 mt-0.5">
+              僅針對 <strong>116 年度</strong>退件案件統計（已排除所有 115 年舊退件樣本資料）。
+            </p>
           </div>
           <span id="rejectTotalBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold self-start sm:self-auto">
             116年累計退件：0 件
           </span>
         </div>
 
-        <!-- 空狀態提示（當 116 年尚無退件紀錄時顯示） -->
+        <!-- 空狀態（初始 0 件時顯示） -->
         <div id="rejectEmptyState" class="py-16 text-center">
           <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
             <i class="fa-regular fa-folder-open text-3xl"></i>
           </div>
-          <h3 class="text-base font-bold text-navy mb-2">目前 116 年尚無退件紀錄（0 件）</h3>
-          <p class="text-sm text-slate-500 max-w-md mx-auto">
-            待每月匯入 FORCE 報表，或於「降速電路與連動明細」中將案件狀態更新為「退件」並選擇退件理由後，此處將自動產出分析圖表與統計明細。
+          <h3 class="text-base font-bold text-navy">目前 116 年尚無退件紀錄（0 件）</h3>
+          <p class="text-xs text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+            待各單位啟動聯單並於「降速電路與連動明細」將 FORCE 施工狀態更新為「退件」（含退例外案／退 PAMS）後，系統將即時產出 116 年退件原因水平長條圖與明細表。
           </p>
-          <button onclick="switchTab('details')" class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy hover:bg-slateBlue text-white text-xs font-bold transition">
-            <i class="fa-solid fa-list-check"></i> 前往降速電路明細
-          </button>
         </div>
 
-        <!-- 有退件資料時顯示的圖表與四大構面統計 -->
-        <div id="rejectDataView" class="hidden space-y-6">
+        <!-- 有退件資料時顯示 -->
+        <div id="rejectDataSection" class="hidden space-y-6">
           <div class="relative h-72 w-full">
             <canvas id="rejectReasonChart"></canvas>
           </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-rose-50 rounded-xl p-4 border border-rose-100 text-center">
-              <div class="text-xs font-bold text-rose-700">客戶意願/無需求</div>
-              <div class="text-[11px] text-rose-600 mt-0.5">5A5 無意願 / 5A7 註銷</div>
-              <div id="rejCat1" class="text-2xl font-black text-rose-800 mt-2">0</div>
-              <div id="rejCat1Pct" class="text-xs text-rose-600 font-semibold mt-0.5">0.0%</div>
+          <div>
+            <h3 class="text-sm font-bold text-navy mb-2">116年退件案件明細表</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-lg">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-2.5 font-bold">電路號碼</th>
+                    <th class="px-4 py-2.5 font-bold">局組別</th>
+                    <th class="px-4 py-2.5 font-bold">聯單號碼</th>
+                    <th class="px-4 py-2.5 font-bold">退件回報理由</th>
+                    <th class="px-4 py-2.5 font-bold">後續改善原則</th>
+                  </tr>
+                </thead>
+                <tbody id="rejectTableBody" class="divide-y divide-slate-100"></tbody>
+              </table>
             </div>
-            <div class="bg-amber-50 rounded-xl p-4 border border-amber-100 text-center">
-              <div class="text-xs font-bold text-amber-700">客戶施工環境受阻</div>
-              <div class="text-[11px] text-amber-600 mt-0.5">516 纜滿 / 512 暫緩</div>
-              <div id="rejCat2" class="text-2xl font-black text-amber-800 mt-2">0</div>
-              <div id="rejCat2Pct" class="text-xs text-amber-600 font-semibold mt-0.5">0.0%</div>
-            </div>
-            <div class="bg-sky-50 rounded-xl p-4 border border-sky-100 text-center">
-              <div class="text-xs font-bold text-sky-700">行政/服務中心退案</div>
-              <div class="text-[11px] text-sky-600 mt-0.5">541 其他 / 504 退案</div>
-              <div id="rejCat3" class="text-2xl font-black text-sky-800 mt-2">0</div>
-              <div id="rejCat3Pct" class="text-xs text-sky-600 font-semibold mt-0.5">0.0%</div>
-            </div>
-            <div class="bg-slate-100 rounded-xl p-4 border border-slate-200 text-center">
-              <div class="text-xs font-bold text-slate-700">光纜建設/調度異常</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">713 錯誤 / 721 未佈</div>
-              <div id="rejCat4" class="text-2xl font-black text-slate-800 mt-2">0</div>
-              <div id="rejCat4Pct" class="text-xs text-slate-600 font-semibold mt-0.5">0.0%</div>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto border border-slate-200 rounded-lg">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead class="bg-navy text-white text-xs uppercase">
-                <tr>
-                  <th class="px-4 py-2.5">電路號碼</th>
-                  <th class="px-4 py-2.5">局組別</th>
-                  <th class="px-4 py-2.5">聯單號碼</th>
-                  <th class="px-4 py-2.5">退件理由</th>
-                  <th class="px-4 py-2.5">對應構面</th>
-                  <th class="px-4 py-2.5">改善原則</th>
-                </tr>
-              </thead>
-              <tbody id="rejectDetailBody" class="divide-y divide-slate-100"></tbody>
-            </table>
           </div>
         </div>
       </div>
@@ -702,15 +636,15 @@
   </main>
 
   <!-- 頁尾 -->
-  <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>中華電信 高雄第二客網中心｜116年 Bonding電路 QoS降速改善管理系統</span>
-      <span>115.12.31 基準母數：422 路｜資料保存於本機瀏覽器 localStorage</span>
+      <span>第二客網中心 — 116年 Bonding電路 QoS降速改善與聯單管理系統</span>
+      <span>基準母數：115-12-31（422 路，初始 0 啟動）</span>
     </div>
   </footer>
 
   <!-- 更新 FORCE 狀態彈窗 Modal -->
-  <div id="statusModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
+  <div id="statusModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-xl max-w-md w-full shadow-2xl overflow-hidden">
       <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between">
         <h3 class="text-sm font-bold flex items-center gap-2">
@@ -733,7 +667,7 @@
           <input type="text" id="modalTicket" placeholder="KS2S..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-navy/30">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">FORCE 施工狀態</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">FORCE 改接結果</label>
           <select id="modalStatus" onchange="toggleRejectReasonField()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30">
             <option value="未啟動">未啟動</option>
             <option value="已啟動(待FORCE同步)">已啟動(待FORCE同步)</option>
@@ -747,8 +681,8 @@
           <select id="modalRejectReason" class="w-full rounded-lg border border-rose-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-200">
             <option value="5A5-第一次約裝無意願">5A5-第一次約裝無意願（客戶意願/無需求）</option>
             <option value="5A7-無需求註銷">5A7-無需求註銷（客戶意願/無需求）</option>
-            <option value="516-自備電纜已滿">516-自備電纜已滿（客戶施工環境受阻）</option>
-            <option value="512-暫緩施工">512-暫緩施工（客戶施工環境受阻）</option>
+            <option value="516-自備電纜已滿">516-自備電纜已滿（施工環境受阻）</option>
+            <option value="512-暫緩施工">512-暫緩施工（施工環境受阻）</option>
             <option value="541-其他原因須退案">541-其他原因須退案（行政/服務中心退案）</option>
             <option value="504-服務中心要求退案">504-服務中心要求退案（行政/服務中心退案）</option>
             <option value="713-電信室錯誤">713-電信室錯誤（光纜建設/調度異常）</option>
@@ -758,7 +692,6 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">改善原則</label>
           <select id="modalPrinciple" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/30">
-            <option value="待評估">待評估</option>
             <option value="(1)改FTTH">(1)改FTTH</option>
             <option value="(2)無法改FTTH-先修復">(2)無法改FTTH-先修復</option>
             <option value="(3)承(2)維護股提報改善">(3)承(2)維護股提報改善</option>
@@ -773,7 +706,7 @@
   </div>
 
   <!-- Toast 通知容器 -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
     // ==================== 全域常數與設定 ====================
@@ -781,7 +714,7 @@
     const STORAGE_KEY_OVERRIDES = 'cht_qos_116_overrides_v3';
     const TOTAL_BASELINE = 422;
 
-    // 五大局組別（含 NA 至聖機房，總計 422 路基準母數）
+    // 五大局組別（已補齊 NA，總計 422 路基準母數）
     const GROUP_META = [
       { id: 'C2.C3', name: '建工/十全', baseline: 98, color: '#1B365D' },
       { id: 'N1.N2', name: '民族/楠梓一', baseline: 112, color: '#2C5282' },
@@ -790,28 +723,28 @@
       { id: 'W2', name: '高雄左營', baseline: 26, color: '#475569' }
     ];
 
-    // 真實基準狀態：所有初始示範電路皆為「未啟動」，無任何假聯單號碼、假竣工數或假退件數
+    // 內建 115-12-31 基準清單示範列（全部為未啟動、無聯單、無施工數據）
     const SEED_CIRCUITS = [
-      { circuit: '72Y330327', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK3411(黃詣洋)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y052896', office: 'NKC3(高雄建工)', group: 'C2.C3', staff: 'ZK1932(石晉宇)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y663840', office: 'NKW2(高雄左營)', group: 'W2', staff: '911391(鍾秉軒)', diag: 'QoS02(銅纜老化)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y512013', office: 'NKW1(高雄鹽埕)', group: 'N7.NA.W1.X1', staff: 'ZK2755(邱啟恩)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y720465', office: 'NKN2(高雄楠梓一)', group: 'N1.N2', staff: 'ZK1931(林良祈)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y909510', office: 'NKN7(高雄明誠)', group: 'N7.NA.W1.X1', staff: 'ZK2590(周逸安)', diag: 'QoS04(接點氧化)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y661318', office: 'NKNA(至聖機房)', group: 'N7.NA.W1.X1', staff: 'ZK2428(邱俊豪)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y602869', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK1931(林良祈)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y408778', office: 'NKN2(高雄楠梓一)', group: 'N1.N2', staff: 'ZK1931(林良祈)', diag: 'QoS02(銅纜老化)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y105575', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK1964(石一新)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y416282', office: 'NKN3(高雄加工區)', group: 'N3', staff: 'ZK0579(涂祥泰)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y503783', office: 'NKN3(高雄加工區)', group: 'N3', staff: 'ZK3443(阮琮閔)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y194709', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK2433(楊育豪)', diag: 'QoS02(銅纜老化)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y191327', office: 'NKN3(高雄加工區)', group: 'N3', staff: 'ZK3443(阮琮閔)', diag: 'QoS04(接點氧化)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y444253', office: 'NKC2(高雄十全)', group: 'C2.C3', staff: 'ZK2404(林韋均)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y416863', office: 'NKC3(高雄建工)', group: 'C2.C3', staff: 'ZK1932(石晉宇)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y231014', office: 'NKX1(中山大學)', group: 'N7.NA.W1.X1', staff: 'ZK2590(周逸安)', diag: 'QoS02(銅纜老化)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y309812', office: 'NKC2(高雄十全)', group: 'C2.C3', staff: 'ZK2404(林韋均)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y884120', office: 'NKNA(至聖機房)', group: 'N7.NA.W1.X1', staff: 'ZK2755(邱啟恩)', diag: 'QoS08(超距)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' },
-      { circuit: '72Y771234', office: 'NKW2(高雄左營)', group: 'W2', staff: '911391(鍾秉軒)', diag: 'QoS05(雙線降速)', ticket: '', status: '未啟動', principle: '待評估', rejectReason: '' }
+      { circuit: '72Y330327', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK3411(黃詣洋)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y052896', office: 'NKC3(高雄建工)', group: 'C2.C3', staff: 'ZK1932(石晉宇)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y663840', office: 'NKW2(高雄左營)', group: 'W2', staff: '911391(鍾秉軒)', diag: 'QoS02(銅纜老化)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(2)無法改FTTH-先修復', rejectReason: '' },
+      { circuit: '72Y512013', office: 'NKW1(高雄鹽埕)', group: 'N7.NA.W1.X1', staff: 'ZK2755(邱啟恩)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y720465', office: 'NKN2(高雄楠梓一)', group: 'N1.N2', staff: 'ZK1931(林良祈)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y909510', office: 'NKN7(高雄明誠)', group: 'N7.NA.W1.X1', staff: 'ZK2590(周逸安)', diag: 'QoS04(接點氧化)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y661318', office: 'NKNA(至聖機房)', group: 'N7.NA.W1.X1', staff: 'ZK2428(邱俊豪)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y602869', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK1931(林良祈)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y408778', office: 'NKN2(高雄楠梓一)', group: 'N1.N2', staff: 'ZK1931(林良祈)', diag: 'QoS02(銅纜老化)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(2)無法改FTTH-先修復', rejectReason: '' },
+      { circuit: '72Y105575', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK1964(石一新)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y416282', office: 'NKN3(高雄加工區)', group: 'N3', staff: 'ZK0579(涂祥泰)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y503783', office: 'NKN3(高雄加工區)', group: 'N3', staff: 'ZK3443(阮琮閔)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y194709', office: 'NKN1(高雄民族)', group: 'N1.N2', staff: 'ZK2433(楊育豪)', diag: 'QoS02(銅纜老化)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(2)無法改FTTH-先修復', rejectReason: '' },
+      { circuit: '72Y191327', office: 'NKN3(高雄加工區)', group: 'N3', staff: 'ZK3443(阮琮閔)', diag: 'QoS04(接點氧化)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y444253', office: 'NKC2(高雄十全)', group: 'C2.C3', staff: 'ZK2404(林韋均)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y416863', office: 'NKC3(高雄建工)', group: 'C2.C3', staff: 'ZK1932(石晉宇)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y231014', office: 'NKX1(中山大學)', group: 'N7.NA.W1.X1', staff: 'ZK2590(周逸安)', diag: 'QoS02(銅纜老化)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(2)無法改FTTH-先修復', rejectReason: '' },
+      { circuit: '72Y309812', office: 'NKC2(高雄十全)', group: 'C2.C3', staff: 'ZK2404(林韋均)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y884120', office: 'NKW1(高雄鹽埕)', group: 'N7.NA.W1.X1', staff: 'ZK2755(邱啟恩)', diag: 'QoS08(超距)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' },
+      { circuit: '72Y771234', office: 'NKW2(高雄左營)', group: 'W2', staff: '911391(鍾秉軒)', diag: 'QoS05(雙線降速)', baseMonths: 1, ticket: '', status: '未啟動', principle: '(1)改FTTH', rejectReason: '' }
     ];
 
     let currentMonth = '116-01';
@@ -883,7 +816,7 @@
         } else if (/^72Y\d{6}$/.test(raw)) {
           hint.textContent = '✓ 格式正確';
           hint.className = 'absolute right-3 top-2.5 text-xs font-bold text-emerald-600';
-          msg.textContent = '符合高雄第二客網 Bonding 電路標準格式';
+          msg.textContent = '符合標準 Bonding 電路編碼';
           msg.className = 'text-[11px] mt-1 text-emerald-600';
         } else {
           hint.textContent = '! 格式提醒';
@@ -900,7 +833,6 @@
       document.getElementById('detailGroupFilter').addEventListener('change', renderDetailTable);
       document.getElementById('detailStatusFilter').addEventListener('change', renderDetailTable);
 
-      // CSV 拖曳與點擊上傳
       const dropZone = document.getElementById('csvDropZone');
       const fileInput = document.getElementById('csvFileInput');
       dropZone.addEventListener('click', () => fileInput.click());
@@ -912,9 +844,7 @@
       dropZone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropZone.classList.remove('drop-zone-active');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleCSVUpload(e.dataTransfer.files[0]);
-        }
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleCSVUpload(e.dataTransfer.files[0]);
       });
       fileInput.addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) {
@@ -939,10 +869,18 @@
       });
 
       if (tabId === 'dashboard') renderCharts();
-      if (tabId === 'reject') renderRejectAnalysis();
+      if (tabId === 'export') renderRejectAnalysis();
     }
 
-    // ==================== 資料合併與 KPI 計算 ====================
+    // ==================== 資料合併與累計月數計算 ====================
+    function getCircuitMonthCount(circuit, baseMonths) {
+      const monthSet = new Set();
+      submissions.forEach(s => {
+        if (s.circuit === circuit) monthSet.add(s.month);
+      });
+      return Math.max(baseMonths || 0, (baseMonths ? 1 : 0) + (monthSet.size > 0 && !baseMonths ? monthSet.size - 1 : 0), baseMonths + monthSet.size);
+    }
+
     function getMergedCircuits() {
       const monthSubs = submissions.filter(s => s.month === currentMonth);
       const subMap = new Map();
@@ -969,21 +907,26 @@
           rejectReason = ovr.rejectReason || '';
         }
 
-        map.set(item.circuit, { ...item, ticket, status, principle, rejectReason, isFromUser: !!sub });
+        const uniqueMonths = new Set(submissions.filter(s => s.circuit === item.circuit).map(s => s.month));
+        const totalMonths = item.baseMonths + uniqueMonths.size;
+
+        map.set(item.circuit, { ...item, totalMonths, ticket, status, principle, rejectReason, isFromUser: !!sub });
       });
 
       monthSubs.forEach(sub => {
         if (!map.has(sub.circuit)) {
           const ovr = statusOverrides[sub.circuit];
+          const uniqueMonths = new Set(submissions.filter(s => s.circuit === sub.circuit).map(s => s.month));
           map.set(sub.circuit, {
             circuit: sub.circuit,
+            totalMonths: Math.max(1, uniqueMonths.size),
             office: `${sub.group}(窗口回填)`,
             group: sub.group,
             staff: '窗口回填',
             diag: '待iTRIS比對',
             ticket: ovr && ovr.ticket !== undefined ? ovr.ticket : sub.ticket,
             status: ovr && ovr.status ? ovr.status : '已啟動(待FORCE同步)',
-            principle: ovr && ovr.principle ? ovr.principle : '待評估',
+            principle: ovr && ovr.principle ? ovr.principle : '(1)改FTTH',
             rejectReason: ovr ? (ovr.rejectReason || '') : '',
             isFromUser: true
           });
@@ -1033,7 +976,7 @@
       renderCharts(stats);
       renderRecentTable();
       renderDetailTable();
-      renderRejectAnalysis(stats);
+      renderRejectAnalysis();
       updateBadge();
     }
 
@@ -1051,15 +994,14 @@
     function renderKPIs(stats) {
       const pct = (v) => ((v / stats.totalBaseline) * 100).toFixed(1) + '%';
       document.getElementById('kpiTotal').textContent = stats.totalBaseline;
-      document.getElementById('kpiUnstartedText').textContent = stats.unstarted;
       document.getElementById('kpiStarted').textContent = stats.started;
       document.getElementById('kpiStartedPct').textContent = `啟動率 ${pct(stats.started)}`;
       document.getElementById('kpiDone').textContent = stats.done;
-      document.getElementById('kpiDonePct').textContent = `佔總數 ${pct(stats.done)}`;
+      document.getElementById('kpiDonePct').textContent = `佔比 ${pct(stats.done)}`;
       document.getElementById('kpiInProgress').textContent = stats.inProgress;
-      document.getElementById('kpiInProgressPct').textContent = `佔總數 ${pct(stats.inProgress)}`;
+      document.getElementById('kpiInProgressPct').textContent = `佔比 ${pct(stats.inProgress)}`;
       document.getElementById('kpiRejected').textContent = stats.rejected;
-      document.getElementById('kpiRejectedPct').textContent = `佔總數 ${pct(stats.rejected)}`;
+      document.getElementById('kpiRejectedPct').textContent = `佔比 ${pct(stats.rejected)}`;
       document.getElementById('kpiAchievement').textContent = stats.achievementRate.toFixed(1) + '%';
       document.getElementById('kpiAchievementSub').textContent = `竣工 ${stats.done} / 已啟動 ${stats.started}`;
     }
@@ -1112,7 +1054,7 @@
         groupBarChartInstance = new Chart(barCtx, {
           type: 'bar',
           data: {
-            labels: GROUP_META.map(g => `${g.id}`),
+            labels: GROUP_META.map(g => g.id),
             datasets: [
               { label: '已啟動', data: GROUP_META.map(g => stats.byGroup[g.id].started), backgroundColor: '#2C5282', borderRadius: 4 },
               { label: '未啟動', data: GROUP_META.map(g => stats.byGroup[g.id].unstarted), backgroundColor: '#CBD5E1', borderRadius: 4 },
@@ -1125,7 +1067,7 @@
             plugins: { legend: { position: 'top', labels: { font: { family: 'Noto Sans TC' } } } },
             scales: {
               y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
-              x: { grid: { display: false }, ticks: { font: { family: 'Noto Sans TC', size: 11 } } }
+              x: { grid: { display: false } }
             }
           }
         });
@@ -1157,28 +1099,19 @@
       }
     }
 
-    // ==================== 純 116 年退件原因分析 ====================
-    function classifyRejectReason(reason) {
-      if (!reason) return '行政/服務中心退案';
-      if (reason.startsWith('5A5') || reason.startsWith('5A7') || reason.startsWith('5A9') || reason.startsWith('573')) return '客戶意願/無需求';
-      if (reason.startsWith('516') || reason.startsWith('512') || reason.startsWith('531') || reason.startsWith('5AA') || reason.startsWith('572')) return '客戶施工環境受阻';
-      if (reason.startsWith('713') || reason.startsWith('721') || reason.startsWith('717') || reason.startsWith('719')) return '光纜建設/調度異常';
-      return '行政/服務中心退案';
-    }
+    // 純 116 年動態退件原因分析
+    function renderRejectAnalysis() {
+      const merged = getMergedCircuits();
+      const rejectedItems = merged.filter(c => c.status === '退件');
 
-    function renderRejectAnalysis(statsInput) {
-      const stats = statsInput || computeStats();
-      const rejectedItems = stats.merged.filter(c => c.status === '退件');
-      const total = rejectedItems.length;
+      document.getElementById('rejectTotalBadge').textContent = `116年累計退件：${rejectedItems.length} 件`;
 
-      document.getElementById('rejectTotalBadge').textContent = `116年累計退件：${total} 件`;
+      const emptyEl = document.getElementById('rejectEmptyState');
+      const dataEl = document.getElementById('rejectDataSection');
 
-      const emptyState = document.getElementById('rejectEmptyState');
-      const dataView = document.getElementById('rejectDataView');
-
-      if (total === 0) {
-        emptyState.classList.remove('hidden');
-        dataView.classList.add('hidden');
+      if (rejectedItems.length === 0) {
+        emptyEl.classList.remove('hidden');
+        dataEl.classList.add('hidden');
         if (rejectReasonChartInstance) {
           rejectReasonChartInstance.destroy();
           rejectReasonChartInstance = null;
@@ -1186,73 +1119,71 @@
         return;
       }
 
-      emptyState.classList.add('hidden');
-      dataView.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+      dataEl.classList.remove('hidden');
 
-      let cat1 = 0, cat2 = 0, cat3 = 0, cat4 = 0;
+      // 動態彙整退件原因
+      const reasonCounts = {};
       rejectedItems.forEach(item => {
-        const cat = classifyRejectReason(item.rejectReason);
-        if (cat === '客戶意願/無需求') cat1++;
-        else if (cat === '客戶施工環境受阻') cat2++;
-        else if (cat === '行政/服務中心退案') cat3++;
-        else cat4++;
+        const key = item.rejectReason || '未填寫退件理由';
+        reasonCounts[key] = (reasonCounts[key] || 0) + 1;
       });
-
-      const pct = (v) => ((v / total) * 100).toFixed(1) + '%';
-      document.getElementById('rejCat1').textContent = cat1;
-      document.getElementById('rejCat1Pct').textContent = pct(cat1);
-      document.getElementById('rejCat2').textContent = cat2;
-      document.getElementById('rejCat2Pct').textContent = pct(cat2);
-      document.getElementById('rejCat3').textContent = cat3;
-      document.getElementById('rejCat3Pct').textContent = pct(cat3);
-      document.getElementById('rejCat4').textContent = cat4;
-      document.getElementById('rejCat4Pct').textContent = pct(cat4);
+      const labels = Object.keys(reasonCounts);
+      const values = labels.map(k => reasonCounts[k]);
 
       const ctx = document.getElementById('rejectReasonChart');
-      if (ctx) {
-        if (rejectReasonChartInstance) rejectReasonChartInstance.destroy();
-        rejectReasonChartInstance = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels: ['客戶意願/無需求', '客戶施工環境受阻', '行政/服務中心退案', '光纜建設/調度異常'],
-            datasets: [{
-              label: '116年退件件數',
-              data: [cat1, cat2, cat3, cat4],
-              backgroundColor: ['#E11D48', '#D97706', '#0284C7', '#475569'],
-              borderRadius: 6
-            }]
-          },
-          options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#F1F5F9' } },
-              y: { grid: { display: false }, ticks: { font: { family: 'Noto Sans TC', size: 12 } } }
-            }
+      if (rejectReasonChartInstance) rejectReasonChartInstance.destroy();
+      rejectReasonChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: '116年退件件數',
+            data: values,
+            backgroundColor: '#E11D48',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#F1F5F9' } },
+            y: { grid: { display: false }, ticks: { font: { family: 'Noto Sans TC', size: 12 } } }
           }
-        });
-      }
+        }
+      });
 
-      document.getElementById('rejectDetailBody').innerHTML = rejectedItems.map(item => `
+      const tbody = document.getElementById('rejectTableBody');
+      tbody.innerHTML = rejectedItems.map(c => `
         <tr class="hover:bg-slate-50">
-          <td class="px-4 py-2.5 font-mono font-bold text-navy">${item.circuit}</td>
-          <td class="px-4 py-2.5 text-xs font-semibold">${item.group}</td>
-          <td class="px-4 py-2.5 font-mono text-xs">${item.ticket || '—'}</td>
-          <td class="px-4 py-2.5 text-xs text-rose-700 font-semibold">${item.rejectReason || '未填寫'}</td>
-          <td class="px-4 py-2.5 text-xs">${classifyRejectReason(item.rejectReason)}</td>
-          <td class="px-4 py-2.5 text-xs">${item.principle}</td>
+          <td class="px-4 py-2.5 font-mono font-bold text-navy">${c.circuit}</td>
+          <td class="px-4 py-2.5 text-xs">${c.group}</td>
+          <td class="px-4 py-2.5 font-mono text-xs text-slateBlue">${c.ticket || '—'}</td>
+          <td class="px-4 py-2.5 text-xs text-rose-700 font-semibold">${c.rejectReason || '未填寫理由'}</td>
+          <td class="px-4 py-2.5 text-xs">${c.principle}</td>
         </tr>
       `).join('');
     }
 
-    // ==================== 單筆回填與紀錄管理 ====================
+    // ==================== 回填表單與 CSV 同步 ====================
+    function normalizeGroup(val) {
+      const v = (val || '').toUpperCase().trim();
+      if (v.includes('C2') || v.includes('C3')) return 'C2.C3';
+      if (v.includes('N1') || v.includes('N2')) return 'N1.N2';
+      if (v.includes('N3')) return 'N3';
+      if (v.includes('N7') || v.includes('NA') || v.includes('W1') || v.includes('X1')) return 'N7.NA.W1.X1';
+      if (v.includes('W2')) return 'W2';
+      return 'N1.N2';
+    }
+
     function upsertSubmission({ month, group, circuit, ticket, note }) {
       const cleanMonth = (month || currentMonth).trim();
       const cleanGroup = normalizeGroup(group);
-      const cleanCircuit = circuit.toUpperCase().replace(/\s+/g, '');
-      const cleanTicket = ticket.toUpperCase().replace(/\s+/g, '');
+      const cleanCircuit = (circuit || '').toUpperCase().replace(/\s+/g, '');
+      const cleanTicket = (ticket || '').toUpperCase().replace(/\s+/g, '');
       if (!cleanCircuit || !cleanTicket) return 'skip';
 
       const idx = submissions.findIndex(s => s.month === cleanMonth && s.circuit === cleanCircuit);
@@ -1275,36 +1206,20 @@
       }
     }
 
-    function normalizeGroup(val) {
-      const v = (val || '').toUpperCase().trim();
-      const valid = GROUP_META.map(g => g.id);
-      if (valid.includes(v)) return v;
-      if (v.includes('C2') || v.includes('C3')) return 'C2.C3';
-      if (v.includes('N1') || v.includes('N2')) return 'N1.N2';
-      if (v.includes('N3')) return 'N3';
-      if (v.includes('N7') || v.includes('NA') || v.includes('W1') || v.includes('X1')) return 'N7.NA.W1.X1';
-      if (v.includes('W2')) return 'W2';
-      return 'N7.NA.W1.X1';
-    }
-
     function handleTicketSubmit(e) {
       e.preventDefault();
+      const circuit = document.getElementById('formCircuit').value.toUpperCase().replace(/\s+/g, '');
+      const ticket = document.getElementById('formTicket').value.toUpperCase().replace(/\s+/g, '');
       const res = upsertSubmission({
         month: document.getElementById('formMonth').value,
         group: document.getElementById('formGroup').value,
-        circuit: document.getElementById('formCircuit').value,
-        ticket: document.getElementById('formTicket').value,
+        circuit,
+        ticket,
         note: document.getElementById('formNote').value
       });
 
-      const circuit = document.getElementById('formCircuit').value.toUpperCase().replace(/\s+/g, '');
-      const ticket = document.getElementById('formTicket').value.toUpperCase().replace(/\s+/g, '');
-
-      if (res === 'updated') {
-        showToast(`同月重複回填：已覆蓋 ${circuit} 為最新聯單 ${ticket}`, 'warning');
-      } else if (res === 'added') {
-        showToast(`成功回填 ${circuit}（${ticket}），已同步至看板與明細`, 'success');
-      }
+      if (res === 'updated') showToast(`同月重複回填：已覆蓋 ${circuit} 為最新聯單 ${ticket}`, 'warning');
+      else if (res === 'added') showToast(`成功回填 ${circuit}（${ticket}），已同步至看板`, 'success');
 
       saveStorage();
       resetTicketForm();
@@ -1334,7 +1249,7 @@
       document.getElementById('recentCountSummary').textContent = `顯示 ${filtered.length} 筆（總計 ${submissions.length} 筆）`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-slate-400 text-xs">尚無符合條件的回填紀錄，請由左側表單送出或上傳 CSV</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-10 text-slate-400 text-xs">尚無回填紀錄，請由左側表單送出或上傳 CSV</td></tr>`;
         return;
       }
 
@@ -1349,7 +1264,7 @@
           <td class="px-4 py-3 text-xs text-slate-600 max-w-[180px] truncate" title="${s.note || ''}">${s.note || '-'}</td>
           <td class="px-4 py-3 text-[11px] text-slate-400 whitespace-nowrap">${s.updatedAt || '-'}</td>
           <td class="px-4 py-3 text-center whitespace-nowrap">
-            <button onclick="editSubmission(${s.id})" class="text-slateBlue hover:text-navy mx-1" title="載入編輯"><i class="fa-regular fa-pen-to-square"></i></button>
+            <button onclick="editSubmission(${s.id})" class="text-slateBlue hover:text-navy mx-1" title="編輯"><i class="fa-regular fa-pen-to-square"></i></button>
             <button onclick="deleteSubmission(${s.id})" class="text-rose-500 hover:text-rose-700 mx-1" title="刪除"><i class="fa-regular fa-trash-can"></i></button>
           </td>
         </tr>
@@ -1364,7 +1279,7 @@
       document.getElementById('formCircuit').value = s.circuit;
       document.getElementById('formTicket').value = s.ticket;
       document.getElementById('formNote').value = s.note || '';
-      showToast(`已載入 ${s.circuit}，修改後點擊送出即可覆蓋更新`, 'info');
+      showToast(`已載入 ${s.circuit}，修改後送出即可覆蓋`, 'info');
     }
 
     function deleteSubmission(id) {
@@ -1379,56 +1294,7 @@
       submissions = [];
       saveStorage();
       refreshAll();
-      showToast('已清空所有回填紀錄', 'info');
-    }
-
-    // ==================== CSV 上傳解析與下載 ====================
-    function handleCSVUpload(file) {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const text = (e.target.result || '').replace(/^\uFEFF/, '');
-        const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
-        if (lines.length === 0) {
-          showToast('CSV 檔案內容為空', 'warning');
-          return;
-        }
-
-        let added = 0, updated = 0;
-        lines.forEach((line, idx) => {
-          const cols = parseCSVLine(line);
-          if (idx === 0 && (cols[0].includes('月份') || (cols[2] && cols[2].includes('電路')))) return;
-
-          if (cols.length >= 4) {
-            const res = upsertSubmission({
-              month: cols[0],
-              group: cols[1],
-              circuit: cols[2],
-              ticket: cols[3],
-              note: cols[4] || ''
-            });
-            if (res === 'added') added++;
-            else if (res === 'updated') updated++;
-          } else if (cols.length >= 2) {
-            const res = upsertSubmission({
-              month: currentMonth,
-              group: 'N7.NA.W1.X1',
-              circuit: cols[0],
-              ticket: cols[1],
-              note: 'CSV上傳'
-            });
-            if (res === 'added') added++;
-            else if (res === 'updated') updated++;
-          }
-        });
-
-        saveStorage();
-        refreshAll();
-        const summaryEl = document.getElementById('csvUploadSummary');
-        summaryEl.textContent = `✓ 已成功匯入「${file.name}」：新增 ${added} 筆、更新 ${updated} 筆`;
-        summaryEl.classList.remove('hidden');
-        showToast(`CSV 大批上傳成功：新增 ${added} 筆、覆蓋更新 ${updated} 筆`, 'success');
-      };
-      reader.readAsText(file, 'UTF-8');
+      showToast('已清空所有自訂回填紀錄', 'info');
     }
 
     function parseCSVLine(line) {
@@ -1451,6 +1317,153 @@
       return result;
     }
 
+    function handleCSVUpload(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = (e.target.result || '').replace(/^\uFEFF/, '');
+        const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+        if (lines.length === 0) {
+          showToast('CSV 檔案內容為空', 'warning');
+          return;
+        }
+
+        let added = 0, updated = 0;
+        lines.forEach((line, idx) => {
+          const cols = parseCSVLine(line);
+          if (idx === 0 && (cols[0].includes('月份') || cols[2]?.includes('電路'))) return;
+
+          if (cols.length >= 4) {
+            const res = upsertSubmission({ month: cols[0], group: cols[1], circuit: cols[2], ticket: cols[3], note: cols[4] || '' });
+            if (res === 'added') added++;
+            else if (res === 'updated') updated++;
+          } else if (cols.length >= 2) {
+            const res = upsertSubmission({ month: currentMonth, group: 'N1.N2', circuit: cols[0], ticket: cols[1], note: 'CSV上傳' });
+            if (res === 'added') added++;
+            else if (res === 'updated') updated++;
+          }
+        });
+
+        saveStorage();
+        refreshAll();
+        const summaryEl = document.getElementById('csvUploadSummary');
+        summaryEl.textContent = `✓ 已匯入「${file.name}」：新增 ${added} 筆、更新 ${updated} 筆`;
+        summaryEl.classList.remove('hidden');
+        showToast(`CSV 上傳成功：新增 ${added} 筆、覆蓋更新 ${updated} 筆`, 'success');
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function processBatchImport() {
+      const text = document.getElementById('batchInput').value.trim();
+      if (!text) {
+        showToast('請先貼上資料', 'warning');
+        return;
+      }
+      const defaultGroup = document.getElementById('batchGroup').value;
+      const defaultNote = document.getElementById('batchDefaultNote').value.trim();
+      const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+      let added = 0, updated = 0;
+
+      lines.forEach(line => {
+        const cols = parseCSVLine(line);
+        let res = 'skip';
+        if (cols.length >= 4) {
+          res = upsertSubmission({ month: cols[0] || currentMonth, group: cols[1] || defaultGroup, circuit: cols[2], ticket: cols[3], note: cols[4] || defaultNote || '批次貼上' });
+        } else if (cols.length >= 2) {
+          res = upsertSubmission({ month: currentMonth, group: defaultGroup, circuit: cols[0], ticket: cols[1], note: defaultNote || '批次貼上' });
+        }
+        if (res === 'added') added++;
+        else if (res === 'updated') updated++;
+      });
+
+      if (added + updated === 0) {
+        showToast('未辨識到有效資料', 'warning');
+        return;
+      }
+
+      saveStorage();
+      document.getElementById('batchInput').value = '';
+      refreshAll();
+      showToast(`批次匯入完成：新增 ${added} 筆、更新 ${updated} 筆`, 'success');
+    }
+
+    // ==================== 降速電路與連動明細（含累計月數與 PDF 列印） ====================
+    function renderDetailTable() {
+      const search = document.getElementById('detailSearch').value.trim().toUpperCase();
+      const groupFilter = document.getElementById('detailGroupFilter').value;
+      const statusFilter = document.getElementById('detailStatusFilter').value;
+      const tbody = document.getElementById('detailTableBody');
+
+      const merged = getMergedCircuits();
+      const filtered = merged.filter(c => {
+        if (groupFilter !== 'ALL' && c.group !== groupFilter) return false;
+        if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
+        if (search) {
+          const hay = `${c.circuit} ${c.ticket} ${c.staff} ${c.office} ${c.diag}`.toUpperCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('detailVisibleCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-10 text-slate-400 text-sm">查無符合條件的電路資料</td></tr>`;
+        return;
+      }
+
+      const monthBadge = (m) => {
+        if (m >= 3) return `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">${m} 個月</span>`;
+        if (m === 2) return `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${m} 個月</span>`;
+        return `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">${m} 個月</span>`;
+      };
+
+      const statusBadge = (st, reason) => {
+        if (st === '竣工') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">竣工</span>`;
+        if (st === '已啟動(待FORCE同步)') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">已啟動(待FORCE同步)</span>`;
+        if (st === '未竣工') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">未竣工</span>`;
+        if (st === '退件') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800" title="${reason || ''}">退件${reason ? '：' + reason.split('-')[0] : ''}</span>`;
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">未啟動</span>`;
+      };
+
+      tbody.innerHTML = filtered.map(c => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-mono font-bold text-navy whitespace-nowrap">
+            ${c.circuit}
+            ${c.isFromUser ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 bg-teal-100 text-teal-800 rounded font-sans no-print">已回填</span>` : ''}
+          </td>
+          <td class="px-4 py-3 text-center whitespace-nowrap">${monthBadge(c.totalMonths)}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            <div class="text-xs font-medium text-slate-800">${c.office}</div>
+            <div class="text-[11px] text-slate-400 font-bold">${c.group}</div>
+          </td>
+          <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${c.staff}</td>
+          <td class="px-4 py-3 text-xs whitespace-nowrap">
+            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded">${c.diag}</span>
+          </td>
+          <td class="px-4 py-3 font-mono text-xs ${c.ticket ? 'text-slateBlue font-bold' : 'text-slate-400'} whitespace-nowrap">
+            ${c.ticket || '—'}
+          </td>
+          <td class="px-4 py-3 whitespace-nowrap">${statusBadge(c.status, c.rejectReason)}</td>
+          <td class="px-4 py-3 text-xs text-slate-700 whitespace-nowrap">${c.principle}</td>
+          <td class="px-4 py-3 text-center whitespace-nowrap no-print">
+            <button onclick="openStatusModal('${c.circuit}')" class="px-3 py-1 bg-slateBlue/10 hover:bg-navy hover:text-white text-navy text-xs font-bold rounded-lg transition">
+              更新狀態
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function printDetailsPDF() {
+      const grp = document.getElementById('detailGroupFilter').value;
+      const st = document.getElementById('detailStatusFilter').value;
+      document.getElementById('printMeta').textContent = `追蹤月份：${currentMonth} ｜ 局組別篩選：${grp === 'ALL' ? '全部局組' : grp} ｜ 狀態篩選：${st === 'ALL' ? '全部狀態' : st}`;
+      document.getElementById('printTimestamp').textContent = `列印時間：${new Date().toLocaleString('zh-TW', { hour12: false })}`;
+      window.print();
+    }
+
+    // ==================== 匯出 CSV ====================
     function downloadCSV(filename, headers, rows) {
       const bom = '\uFEFF';
       const csvContent = bom + [
@@ -1469,8 +1482,7 @@
     }
 
     function downloadBlankCSV() {
-      const headers = ['對應月份', '局組別', '電路號碼', '聯單號碼', '回填備註'];
-      downloadCSV('各單位聯單回填空白範本.csv', headers, []);
+      downloadCSV('各單位聯單回填空白範本.csv', ['對應月份', '局組別', '電路號碼', '聯單號碼', '回填備註'], []);
       showToast('已下載「各單位聯單回填空白範本.csv」', 'success');
     }
 
@@ -1478,135 +1490,15 @@
       const headers = ['對應月份', '局組別', '電路號碼', '聯單號碼', '回填備註', '更新時間'];
       const rows = submissions.map(s => [s.month, s.group, s.circuit, s.ticket, s.note || '', s.updatedAt || '']);
       downloadCSV(`116年_各單位聯單回填紀錄_${currentMonth}.csv`, headers, rows);
-      showToast('已匯出全部回填紀錄 CSV（UTF-8 含 BOM）', 'success');
+      showToast('已匯出全部回填紀錄 CSV', 'success');
     }
 
     function exportMasterCSV() {
-      const merged = getFilteredDetails();
-      const groupFilter = document.getElementById('detailGroupFilter').value;
-      const headers = ['追蹤月份', '電路號碼', '出線局', '局組別', '責任區人員', 'LDM診斷', '聯單號碼', 'FORCE施工狀態', '退件理由', '改善原則'];
-      const rows = merged.map(c => [currentMonth, c.circuit, c.office, c.group, c.staff, c.diag, c.ticket || '', c.status, c.rejectReason || '', c.principle]);
-      downloadCSV(`116年_降速電路明細_${currentMonth}_${groupFilter}.csv`, headers, rows);
-      showToast('已匯出篩選結果 CSV', 'success');
-    }
-
-    // ==================== 下載 PDF（原生列印樣式，支援依篩選局別輸出） ====================
-    function downloadDetailsPDF() {
-      const groupVal = document.getElementById('detailGroupFilter').value;
-      const statusVal = document.getElementById('detailStatusFilter').value;
-      const groupText = groupVal === 'ALL' ? '全部局組別' : groupVal;
-      const statusText = statusVal === 'ALL' ? '全部狀態' : statusVal;
-      document.getElementById('printFilterMeta').textContent = `追蹤月份：${currentMonth}｜局組別：${groupText}｜狀態：${statusText}`;
-      document.getElementById('printTimestamp').textContent = `產出時間：${new Date().toLocaleString('zh-TW', { hour12: false })}`;
-      window.print();
-    }
-
-    function processBatchImport() {
-      const text = document.getElementById('batchInput').value.trim();
-      if (!text) {
-        showToast('請先貼上要批次匯入的資料', 'warning');
-        return;
-      }
-      const defaultGroup = document.getElementById('batchGroup').value;
-      const defaultNote = document.getElementById('batchDefaultNote').value.trim();
-      const lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
-      let added = 0, updated = 0;
-
-      lines.forEach(line => {
-        const cols = parseCSVLine(line);
-        let res = 'skip';
-        if (cols.length >= 4) {
-          res = upsertSubmission({
-            month: cols[0] || currentMonth,
-            group: cols[1] || defaultGroup,
-            circuit: cols[2],
-            ticket: cols[3],
-            note: cols[4] || defaultNote || '批次貼上匯入'
-          });
-        } else if (cols.length >= 2) {
-          res = upsertSubmission({
-            month: currentMonth,
-            group: defaultGroup,
-            circuit: cols[0],
-            ticket: cols[1],
-            note: defaultNote || '批次貼上匯入'
-          });
-        }
-        if (res === 'added') added++;
-        else if (res === 'updated') updated++;
-      });
-
-      if (added + updated === 0) {
-        showToast('未辨識到有效資料，請確認欄位格式', 'warning');
-        return;
-      }
-
-      saveStorage();
-      document.getElementById('batchInput').value = '';
-      refreshAll();
-      showToast(`批次匯入完成：新增 ${added} 筆、覆蓋更新 ${updated} 筆`, 'success');
-    }
-
-    // ==================== 降速電路與連動明細 ====================
-    function getFilteredDetails() {
-      const search = document.getElementById('detailSearch').value.trim().toUpperCase();
-      const groupFilter = document.getElementById('detailGroupFilter').value;
-      const statusFilter = document.getElementById('detailStatusFilter').value;
-      return getMergedCircuits().filter(c => {
-        if (groupFilter !== 'ALL' && c.group !== groupFilter) return false;
-        if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
-        if (search) {
-          const hay = `${c.circuit} ${c.ticket} ${c.staff} ${c.office} ${c.diag}`.toUpperCase();
-          if (!hay.includes(search)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderDetailTable() {
-      const tbody = document.getElementById('detailTableBody');
-      const filtered = getFilteredDetails();
-      document.getElementById('detailVisibleCount').textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-slate-400 text-sm">查無符合條件的電路資料</td></tr>`;
-        return;
-      }
-
-      const statusBadge = (st, reason) => {
-        if (st === '竣工') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">竣工</span>`;
-        if (st === '已啟動(待FORCE同步)') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">已啟動(待FORCE同步)</span>`;
-        if (st === '未竣工') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">未竣工</span>`;
-        if (st === '退件') return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800" title="${reason || ''}">退件${reason ? '：' + reason.split('-')[0] : ''}</span>`;
-        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">未啟動</span>`;
-      };
-
-      tbody.innerHTML = filtered.map(c => `
-        <tr class="hover:bg-slate-50 transition">
-          <td class="px-4 py-3 font-mono font-bold text-navy whitespace-nowrap">
-            ${c.circuit}
-            ${c.isFromUser ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 bg-teal-100 text-teal-800 rounded font-sans no-print">已回填</span>` : ''}
-          </td>
-          <td class="px-4 py-3 whitespace-nowrap">
-            <div class="text-xs font-medium text-slate-800">${c.office}</div>
-            <div class="text-[11px] text-slate-400 font-bold">${c.group}</div>
-          </td>
-          <td class="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">${c.staff}</td>
-          <td class="px-4 py-3 text-xs whitespace-nowrap">
-            <span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded">${c.diag}</span>
-          </td>
-          <td class="px-4 py-3 font-mono text-xs ${c.ticket ? 'text-slateBlue font-bold' : 'text-slate-400'} whitespace-nowrap">
-            ${c.ticket || '—'}
-          </td>
-          <td class="px-4 py-3 whitespace-nowrap">${statusBadge(c.status, c.rejectReason)}</td>
-          <td class="px-4 py-3 text-xs text-slate-700 whitespace-nowrap">${c.principle}</td>
-          <td class="px-4 py-3 text-center whitespace-nowrap print-hide-col">
-            <button onclick="openStatusModal('${c.circuit}')" class="px-3 py-1 bg-slateBlue/10 hover:bg-navy hover:text-white text-navy text-xs font-bold rounded-lg transition">
-              更新狀態
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      const merged = getMergedCircuits();
+      const headers = ['追蹤月份', '電路號碼', '累計月數', '出線局', '局組別', '責任區人員', 'LDM診斷', '聯單號碼', 'FORCE施工狀態', '退件理由', '改善原則'];
+      const rows = merged.map(c => [currentMonth, c.circuit, c.totalMonths, c.office, c.group, c.staff, c.diag, c.ticket || '', c.status, c.rejectReason || '', c.principle]);
+      downloadCSV(`116年_降速電路與連動明細_${currentMonth}.csv`, headers, rows);
+      showToast('已匯出含「累計月數」之明細 CSV', 'success');
     }
 
     // ==================== 狀態更新 Modal ====================
@@ -1630,8 +1522,7 @@
     }
 
     function toggleRejectReasonField() {
-      const st = document.getElementById('modalStatus').value;
-      document.getElementById('modalRejectWrap').classList.toggle('hidden', st !== '退件');
+      document.getElementById('modalRejectWrap').classList.toggle('hidden', document.getElementById('modalStatus').value !== '退件');
     }
 
     function saveStatusModal() {
