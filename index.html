@@ -39,12 +39,12 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Cloud Sync Status Pill -->
-        <button id="syncStatusBtn" onclick="openApiModal()"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs transition">
+        <!-- Cloud Sync Status Pill (Read-Only) -->
+        <div id="syncStatusBadge"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-600 text-xs select-none cursor-default">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="syncStatusText">尚未設定雲端 API</span>
-        </button>
+          <span id="syncStatusText">連線雲端中...</span>
+        </div>
 
         <button id="btnRefreshCloud" onclick="syncFromCloud(true)"
                 class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition shadow-sm">
@@ -413,31 +413,6 @@
 
   </main>
 
-  <!-- GAS API Config Modal -->
-  <div id="apiModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-base font-bold text-[#1B365D]">Google 試算表雙向連動設定 (GAS API)</h3>
-        <button onclick="closeApiModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
-      </div>
-      <div class="space-y-3 text-xs text-slate-600">
-        <p>請貼上你在 Google 試算表部署 <strong>Apps Script 網頁應用程式</strong>後取得的 <code>/exec</code> 網址。設定完成後，每次開網頁都會自動抓最新 <code>QoS累計總清冊</code>，回填也會直接寫入 Google 試算表。</p>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">GAS 網頁應用程式網址</label>
-          <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
-                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono focus:ring-2 focus:ring-sky-500" />
-        </div>
-        <p class="text-[11px] text-amber-700 bg-amber-50 p-2 rounded">
-          提示：若希望所有同仁打開 GitHub Pages 免手動設定即自動連線，請將同一個網址直接填入 <code>index.html</code> 程式碼中的 <code>DEFAULT_GAS_API_URL</code> 後上傳至 GitHub。
-        </p>
-      </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
-        <button onclick="closeApiModal()" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">取消</button>
-        <button onclick="saveApiUrl()" class="px-4 py-2 rounded-lg bg-[#1B365D] hover:bg-[#2C5282] text-white text-xs font-semibold">儲存並立即同步</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Edit Status Modal -->
   <div id="editModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-5 space-y-4">
@@ -534,7 +509,6 @@
     // =========================================================================
     const DEFAULT_GAS_API_URL = "https://script.google.com/macros/s/AKfycbz7qpslab0dyCkVL5bg_FSGuSgks0-INlz7AphnVs-8_9PX8BLFjw4kzYgigZPLIHTq/exec";
 
-    const API_URL_STORAGE_KEY = "cht_qos_116_gas_api_url_v3";
     const STORAGE_KEY = "cht_qos_116_real422_v3";
     const BACKFILL_KEY = "cht_qos_116_backfill_v3";
 
@@ -558,8 +532,7 @@
     let chartRejects = null;
 
     function getApiUrl() {
-      const saved = (localStorage.getItem(API_URL_STORAGE_KEY) || "").trim();
-      return saved || DEFAULT_GAS_API_URL.trim();
+      return DEFAULT_GAS_API_URL.trim();
     }
 
     function updateSyncBadge(state, text) {
@@ -576,32 +549,10 @@
       document.getElementById("loadingBar").classList.toggle("hidden", !show);
     }
 
-    function openApiModal() {
-      document.getElementById("apiUrlInput").value = getApiUrl();
-      document.getElementById("apiModal").classList.remove("hidden");
-    }
-
-    function closeApiModal() {
-      document.getElementById("apiModal").classList.add("hidden");
-    }
-
-    function saveApiUrl() {
-      const url = document.getElementById("apiUrlInput").value.trim();
-      if (url && !url.startsWith("https://script.google.com/")) {
-        showToast("請輸入正確的 Google Apps Script 網址（https://script.google.com/.../exec）", true);
-        return;
-      }
-      localStorage.setItem(API_URL_STORAGE_KEY, url);
-      closeApiModal();
-      if (url) syncFromCloud(true);
-      else updateSyncBadge("idle", "尚未設定雲端 API");
-    }
-
     async function syncFromCloud(notify = false) {
       const apiUrl = getApiUrl();
       if (!apiUrl) {
-        updateSyncBadge("idle", "尚未設定雲端 API (離線基準)");
-        if (notify) openApiModal();
+        updateSyncBadge("idle", "離線基準模式");
         return;
       }
 
