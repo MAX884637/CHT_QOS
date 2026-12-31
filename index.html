@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>第二客網中心 — 116年 Bonding電路 QoS降速改善管理系統</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%231B365D' stroke='%2338bdf8' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='24' fill='%237dd3fc'%3EQoS%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -21,6 +22,42 @@
       th, td { border: 1px solid #94a3b8; padding: 4px 6px; text-align: left; }
       th { background-color: #1b365d !important; color: #ffffff !important; }
       tr { page-break-inside: avoid; }
+    }
+    .qos-tip-wrap { position: relative; display: inline-flex; align-items: center; }
+    .qos-tip-box {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.5;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35);
+      z-index: 60;
+      pointer-events: none;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+      text-align: left;
+      white-space: normal;
+    }
+    .qos-tip-box::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #0f172a transparent transparent transparent;
+    }
+    .qos-tip-wrap:hover .qos-tip-box {
+      visibility: visible;
+      opacity: 1;
     }
   </style>
 </head>
@@ -86,8 +123,8 @@
     <section id="tab-dashboard" class="space-y-6">
       <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-lg flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-amber-900">
         <div>
-          <span class="font-bold">雲端雙向連動說明：</span>
-          「雲端整合主報表（含 QoS累計總清冊）」僅供<strong>線上觀看</strong>（禁止修改與下載）；各單位啟動聯單後請於「各單位聯單回填」填報或上傳 CSV，系統將即時寫入雲端並同步全中心進度。
+          <span class="font-bold">系統操作說明：</span>
+          ① 欲領取待改善清單，請至「<strong>降速電路與連動明細</strong>」依局組別／責任區人員篩選並匯出 CSV 或 PDF；② 啟動聯單後，請至「<strong>各單位聯單回填</strong>」單筆填報或批次上傳 CSV，系統將即時寫入雲端並同步全中心進度；③ 右上角「雲端整合主報表」僅供<strong>線上觀看</strong>（禁止修改與下載）。
         </div>
         <span id="lastSyncTime" class="text-[11px] text-amber-800 font-mono"></span>
       </div>
@@ -129,7 +166,7 @@
       <!-- 5 Group Cards -->
       <div>
         <div class="flex items-center justify-between mb-3">
-          <h2 class="text-base font-bold text-[#1B365D]">五大局組別施工進度看板（點擊卡片可快速篩選明細）</h2>
+          <h2 class="text-base font-bold text-[#1B365D]">各局組別施工進度看板（點擊卡片可快速篩選明細）</h2>
         </div>
         <div id="group-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
       </div>
@@ -210,9 +247,9 @@
               <select id="bfGroup" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:ring-2 focus:ring-sky-500">
                 <option value="C2.C3">C2.C3 (建工/十全)</option>
                 <option value="N1.N2">N1.N2 (民族/楠梓一)</option>
-                <option value="N3">N3 (高雄加工區)</option>
+                <option value="N3">N3 (加工)</option>
                 <option value="N7.NA.W1.X1">N7.NA.W1.X1 (明誠/至聖/鹽埕/中山大學)</option>
-                <option value="W2">W2 (高雄左營)</option>
+                <option value="W2">W2 (左營)</option>
               </select>
             </div>
             <div>
@@ -281,9 +318,9 @@
               <option value="ALL">全部局組別</option>
               <option value="C2.C3">C2.C3 (建工/十全)</option>
               <option value="N1.N2">N1.N2 (民族/楠梓一)</option>
-              <option value="N3">N3 (高雄加工區)</option>
+              <option value="N3">N3 (加工)</option>
               <option value="N7.NA.W1.X1">N7.NA.W1.X1 (明誠/至聖/鹽埕/中山大學)</option>
-              <option value="W2">W2 (高雄左營)</option>
+              <option value="W2">W2 (左營)</option>
             </select>
           </div>
           <div>
@@ -337,6 +374,37 @@
             <button onclick="exportFilteredPDF()" class="px-3.5 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-600 text-white text-xs font-semibold transition shadow-sm">
               下載 PDF（依目前篩選）
             </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible LDM & QoS Diagnosis Quick Guide -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <button type="button" onclick="toggleLdmGuide()"
+                class="w-full px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left transition">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-sky-100 text-sky-700 font-bold text-xs">i</span>
+            <span class="text-xs sm:text-sm font-bold text-[#1B365D]">LDM 診斷原因與 QoS 降速代碼簡易說明（滑鼠移至下方代碼亦可直接查看）</span>
+          </div>
+          <span id="ldmGuideArrow" class="text-xs text-slate-500 font-semibold">展開 ▼</span>
+        </button>
+        <div id="ldmGuideBody" class="hidden px-4 py-3.5 border-t border-slate-200 bg-white space-y-3 text-xs text-slate-700">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#1B365D] mb-1">1. 訊噪比（SNR）偏低 / 串音干擾</div>
+              <p class="text-slate-600 leading-relaxed">銅纜受鄰線串音或外部電磁干擾，導致訊噪比不足、誤碼（CRC/FEC）暴增，系統自動降速以防斷線。</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#1B365D] mb-1">2. 衰減值（Attenuation）過高 / 線路長度</div>
+              <p class="text-slate-600 leading-relaxed">用戶距機房/光化箱距離過長或線徑衰減大，高頻訊號損耗嚴重，難以維持 Bonding 雙對設定速率。</p>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="font-bold text-[#1B365D] mb-1">3. 橋接分歧（T 接）/ 接觸不良</div>
+              <p class="text-slate-600 leading-relaxed">宅內外分歧 T 接造成訊號反射，或端子盒／接續點氧化、受潮、鬆脫；無法改光時應優先解 T 接與重做接點。</p>
+            </div>
+          </div>
+          <div class="text-[11px] text-slate-500 bg-sky-50/70 border border-sky-100 rounded-lg px-3 py-2">
+            <strong class="text-sky-900">改善處置順序：</strong>原則(1) 優先改接 FTTH 光纖根除銅纜劣化 → 原則(2) 無法改光先修復（解 T 接、更換劣化引進線/端子）→ 原則(3) 缺光纜或大宗障礙轉維護股專案建設。
           </div>
         </div>
       </div>
@@ -518,9 +586,9 @@
     const GROUP_DEFS = [
       { code: "C2.C3", name: "C2.C3 (建工/十全)" },
       { code: "N1.N2", name: "N1.N2 (民族/楠梓一)" },
-      { code: "N3", name: "N3 (高雄加工區)" },
+      { code: "N3", name: "N3 (加工)" },
       { code: "N7.NA.W1.X1", name: "N7.NA.W1.X1 (明誠/至聖/鹽埕/中山大學)" },
-      { code: "W2", name: "W2 (高雄左營)" }
+      { code: "W2", name: "W2 (左營)" }
     ];
 
     let circuits = [];
@@ -804,6 +872,75 @@
       });
     }
 
+    const QOS_DESC_MAP = {
+      "QoS02": {
+        title: "QoS02 — 實際速率低於設定速率（線路衰減／距離過長）",
+        detail: "常見成因：衰減值（Attenuation）偏高、線路長度過長或線徑劣化，導致雙對銅纜無法達到設定速率。建議優先評估改接 FTTH。"
+      },
+      "QoS03": {
+        title: "QoS03 — 上／下行速率異常降速（訊噪比 SNR 不穩）",
+        detail: "常見成因：訊噪比（SNR）偏低、鄰線串音干擾或瞬間雜訊，觸發系統自動降速保護。無法改光時建議查測雜訊與更換心線。"
+      },
+      "QoS05": {
+        title: "QoS05 — Bonding 單／雙對降速事件（T 接／接觸不良）",
+        detail: "常見成因：橋接分歧（T 接）造成訊號反射、接點氧化受潮或接觸不良，導致頻繁降速。建議優先改光，或現場解 T 接、重做接續點。"
+      },
+      "QoS08": {
+        title: "QoS08 — 線路品質劣化／高誤碼降速（串音／干擾）",
+        detail: "常見成因：CRC/FEC 誤碼率偏高、串音干擾或宅內線路老化。建議優先改接 FTTH；無法改光時檢查宅內配線與分歧器。"
+      },
+      "QoS10": {
+        title: "QoS10 — 速率未達標／頻繁重啟降速（接觸不良／雜訊）",
+        detail: "常見成因：端子鬆脫、接續點受潮氧化或間歇性干擾，造成數據機頻繁 Re-sync 並降速。建議檢修接點或直接改光。"
+      },
+      "QoS11": {
+        title: "QoS11 — Bonding 雙對不平衡降速（單對障礙／衰減差）",
+        detail: "常見成因：雙對銅纜其中一對衰減值（Attenuation）過高、開路或接觸不良，拖累整體綁定速率。建議改光或更換異常對線。"
+      },
+      "QoS12": {
+        title: "QoS12 — 綜合線路品質異常降速（複合劣化）",
+        detail: "常見成因：同時存在衰減過高、SNR 偏低或 T 接／接觸不良等多重銅纜物理劣化。建議直接優先啟動改接 FTTH。"
+      }
+    };
+
+    function toggleLdmGuide() {
+      const body = document.getElementById("ldmGuideBody");
+      const arrow = document.getElementById("ldmGuideArrow");
+      const isHidden = body.classList.toggle("hidden");
+      arrow.textContent = isHidden ? "展開 ▼" : "收合 ▲";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderQosCell(rawQos) {
+      const text = String(rawQos || "").trim();
+      if (!text) return `<span class="text-slate-400">-</span>`;
+      const codeMatch = text.match(/QoS\d+/i);
+      const code = codeMatch ? codeMatch[0].replace(/^qos/i, "QoS") : text;
+      const info = QOS_DESC_MAP[code];
+      const titleText = info ? info.title : `${text} — LDM 線路品質降速診斷`;
+      const detailText = info
+        ? info.detail
+        : "LDM 診斷異常（可能涉及訊噪比 SNR、衰減值 Attenuation、串音干擾、線路長度、橋接分歧/T 接或接觸不良）。";
+      return `
+        <div class="qos-tip-wrap">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-900 font-mono font-semibold text-[11px] cursor-help border border-slate-200 transition">
+            ${escapeHtml(code)}
+            <span class="text-[9px] text-sky-600">ⓘ</span>
+          </span>
+          <div class="qos-tip-box">
+            <div class="font-bold text-sky-300 mb-1">${escapeHtml(titleText)}</div>
+            <div class="text-slate-200">${escapeHtml(detailText)}</div>
+          </div>
+        </div>`;
+    }
+
     function badgeMonths(m) {
       if (m >= 3) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">${m} 個月</span>`;
       if (m === 2) return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${m} 個月</span>`;
@@ -847,7 +984,7 @@
           <td class="py-2 px-2.5 text-slate-600">${c.depot}</td>
           <td class="py-2 px-2.5 text-slate-700">${c.owner}</td>
           <td class="py-2 px-2.5 text-center text-slate-600">${c.type}</td>
-          <td class="py-2 px-2.5 text-slate-600">${c.qos}</td>
+          <td class="py-2 px-2.5">${renderQosCell(c.qos)}</td>
           <td class="py-2 px-2.5 text-center font-semibold">${c.days}</td>
           <td class="py-2 px-2.5 text-center">${(c.startStatus || "").startsWith("已啟動") ? '<span class="text-sky-700 font-bold">' + c.startStatus + '</span>' : '<span class="text-slate-400">未啟動</span>'}</td>
           <td class="py-2 px-2.5 font-mono text-slate-700">${c.orderNo || "-"}</td>
